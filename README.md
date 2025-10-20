@@ -1,5 +1,5 @@
 ## Tentang Proyek
-Proyek ini merupakan hasil kerja kelompok dalam mata kuliah Rancang Bangun Perangkat Lunak yang dikerjakan bersama oleh:
+Proyek ini berjudul Sistem Informasi Laundry, merupakan hasil kerja kelompok dalam mata kuliah Rancang Bangun Perangkat Lunak yang dikerjakan bersama oleh:
 - [Lulu Mustafiyah](https://github.com/lumstfyh)
 - [Fatma Triana](https://github.com/fatma-bot)
 
