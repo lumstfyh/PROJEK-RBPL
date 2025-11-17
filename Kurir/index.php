@@ -20,10 +20,6 @@ $jumlah_jemput = $dataJemput['jumlah'];
 $queryAntar = mysqli_query($connect, "SELECT COUNT(*) AS jumlah FROM pengantaran WHERE statusAntar = 'Diproses'");
 $dataAntar = mysqli_fetch_assoc($queryAntar);
 $jumlah_antar = $dataAntar['jumlah'];
-
-// $idKurir = $_SESSION['idKurir'];
-// $queryJemput = mysqli_query($conn, "SELECT COUNT(*) AS jumlah FROM penjemputan WHERE status = 'Diproses' AND id_kurir = '$idKurir'");
-// $queryAntar  = mysqli_query($conn, "SELECT COUNT(*) AS jumlah FROM pengantaran WHERE status = 'Diproses' AND id_kurir = '$idKurir'");
 ?>
 
 <!DOCTYPE html>
@@ -73,8 +69,8 @@ $jumlah_antar = $dataAntar['jumlah'];
             border-radius: 10px;
             box-shadow: 0 2px 6px rgba(0,0,0,0.1);
             text-align: center;
-            width: 100%;       /* penuh dalam wrapper */
-            height: 120px;     /* tinggi tetap */
+            width: 100%;      
+            height: 120px;     
             display: flex;
             flex-direction: column;
             justify-content: center;
@@ -92,8 +88,8 @@ $jumlah_antar = $dataAntar['jumlah'];
         }
 
         .status-link {
-            flex: 1;             /* supaya link / card bagian sama */
-            max-width: 160px;    /* batas maksimal lebar agar tidak terlalu besar */
+            flex: 1;            
+            max-width: 160px;   
             text-decoration: none;
             color: inherit;
         }

@@ -5,7 +5,7 @@ if (!isset($_SESSION['idAdmin'])) {
     exit;
 }
 
-require_once 'dompdf/autoload.inc.php'; // pastikan path ini sesuai
+require_once 'dompdf/autoload.inc.php'; 
 include 'koneksi.php';
 
 use Dompdf\Dompdf;

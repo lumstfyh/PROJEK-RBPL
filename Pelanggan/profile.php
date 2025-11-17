@@ -16,7 +16,7 @@ $foto_path = !empty($foto) ? 'uploads/' . urlencode($foto) : 'image/user.png';
 if (!empty($foto) && file_exists("uploads/" . $foto)) {
     $fotoPath = "uploads/" . urlencode($foto);
 } else {
-    $fotoPath = "image/user.png"; // default image
+    $fotoPath = "image/user.png";
 }
 ?>
 
@@ -40,11 +40,11 @@ if (!empty($foto) && file_exists("uploads/" . $foto)) {
       .profile-photo {
           width: 100px;
           height: 100px;
-          border-radius: 50%;         /* Bikin bulat */
-          object-fit: cover;          /* Supaya gambar nggak gepeng */
+          border-radius: 50%;         
+          object-fit: cover;          
           display: block;
-          margin: 0 auto 10px auto;   /* Tengahin + jarak bawah */
-          border: 2px solid #ccc;     /* Opsional: tambahkan border */
+          margin: 0 auto 10px auto;   
+          border: 2px solid #ccc;     
       }
 
       .bottom-nav {

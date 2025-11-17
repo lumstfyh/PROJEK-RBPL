@@ -1,22 +1,21 @@
 <?php
 session_start();
-require 'koneksi.php'; // Pastikan file koneksi.php ada dan berfungsi
+require 'koneksi.php'; 
 
-// Redirect jika belum login
 if(empty($_SESSION['noHp'])) {
     header("location: login.php?message=belum_login");
-    exit(); // Penting: hentikan eksekusi setelah redirect
+    exit(); 
 }
 
 $noHp = $_SESSION['noHp'];
-$message_status = ''; // Untuk menampilkan pesan sukses/gagal
+$message_status = ''; 
 
 // Ambil data pelanggan saat ini untuk mengisi form jika ada
 $current_kabupaten = '';
 $current_kecamatan = '';
 $current_jalan = '';
-$current_latitude = ''; // Asumsi ada kolom latitude di tabel pelanggan
-$current_longitude = ''; // Asumsi ada kolom longitude di tabel pelanggan
+$current_latitude = ''; 
+$current_longitude = ''; 
 
 $sql_get_address = "SELECT namaPelanggan, kabupaten, kecamatan, jalan, latitude, longitude FROM pelanggan WHERE noHp = '$noHp'";
 $query_get_address = mysqli_query($connect, $sql_get_address);
@@ -24,7 +23,6 @@ $address_data = mysqli_fetch_assoc($query_get_address);
 $current_latitude = $address_data['latitude'];
 $current_longitude = $address_data['longitude'];
 
-// Menentukan judul form dan teks tombol berdasarkan keberadaan data
 if ($address_data && (!empty($address_data['kabupaten']) || !empty($address_data['kecamatan']) || !empty($address_data['jalan']))) {
     // Data alamat ditemukan atau sudah pernah diisi
     $current_kabupaten = htmlspecialchars($address_data['kabupaten']);
@@ -38,38 +36,20 @@ if ($address_data && (!empty($address_data['kabupaten']) || !empty($address_data
     // Data alamat belum ada atau masih kosong
     $form_title = 'Tambah Alamat Baru';
     $submit_button_text = 'Simpan Alamat';
-    // Anda bisa mengisi nilai default latitude/longitude di sini jika tidak ada di DB
-    // $current_latitude = '-7.7956'; // Contoh koordinat Yogyakarta
-    // $current_longitude = '110.3695';
 }
 
-// --- Proses Form Submission (POST) ---
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Validasi dan sanitasi input
     $new_kabupaten = mysqli_real_escape_string($connect, $_POST['kabupaten']);
     $new_kecamatan = mysqli_real_escape_string($connect, $_POST['kecamatan']);
     $new_jalan = mysqli_real_escape_string($connect, $_POST['jalan']);
 
-    // Query UPDATE selalu digunakan karena kita mengupdate kolom di baris pelanggan yang sudah ada
+    // Query UPDATE 
     $sql_action = "UPDATE pelanggan SET
                    kabupaten='$new_kabupaten',
                    kecamatan='$new_kecamatan',
                    jalan='$new_jalan'
                    WHERE noHp='$noHp'";
-
-    // Jika Anda ingin mengupdate latitude dan longitude dari form (misal dari input hidden)
-    // if (isset($_POST['latitude_form']) && isset($_POST['longitude_form'])) {
-    //     $new_latitude_from_form = mysqli_real_escape_string($connect, $_POST['latitude_form']);
-    //     $new_longitude_from_form = mysqli_real_escape_string($connect, $_POST['longitude_form']);
-    //     $sql_action = "UPDATE pelanggan SET
-    //                    kabupaten='$new_kabupaten',
-    //                    kecamatan='$new_kecamatan',
-    //                    jalan='$new_jalan',
-    //                    latitude='$new_latitude_from_form',
-    //                    longitude='$new_longitude_from_form'
-    //                    WHERE noHp='$noHp'";
-    // }
-
 
     if (mysqli_query($connect, $sql_action)) {
         $message_status = "<div class='success-message'>Alamat berhasil disimpan/diperbarui!</div>";
@@ -77,7 +57,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         $current_kabupaten = $new_kabupaten;
         $current_kecamatan = $new_kecamatan;
         $current_jalan = $new_jalan;
-        // Opsional: Jika Anda ingin redirect setelah sukses, uncomment baris di bawah
         header("Location: alamat.php?status=success");
         exit();
     } else {
@@ -94,7 +73,6 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.5/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
-        /* Variabel CSS untuk warna */
         :root {
             --primary-color: #3D4EB0;
             --text-color: #333;
@@ -109,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         body {
             font-family: 'Roboto', sans-serif;
             margin: 0;
-            background-color: #f2f2f2; /* Mirip light-gray Anda */
+            background-color: #f2f2f2; 
             color: var(--text-color);
             padding-top: 100px;
             padding-bottom: 20px;
@@ -122,12 +100,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             width: 100%;
             z-index: 1000;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            height: var(--navbar-height); /* Terapkan tinggi navbar */
-            display: flex; /* Untuk centering konten navbar */
-            align-items: center; /* Untuk centering konten navbar */
+            height: var(--navbar-height); 
+            display: flex; 
+            align-items: center; 
         }
         .navbar .container-fluid {
-            padding: 0 15px; /* Sesuaikan padding */
+            padding: 0 15px; 
         }
         .navbar-brand {
             color: black;
@@ -141,11 +119,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         .navbar .mx-auto {
             margin-left: auto !important;
             margin-right: auto !important;
-            text-align: center; /* Pastikan teks di tengah */
-            flex-grow: 1; /* Agar mengambil ruang sisa */
+            text-align: center; 
+            flex-grow: 1; 
         }
 
-        .container-main { /* Ganti nama kelas agar tidak bentrok */
+        .container-main { 
             max-width: 800px;
             margin: 0 auto;
             background-color: white;
@@ -160,11 +138,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         .form-control {
             width: 100%;
             padding: 10px 12px;
-            margin-bottom: 15px; /* Jarak antar input */
+            margin-bottom: 15px; 
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            box-sizing: border-box; /* Agar padding dan border tidak menambah lebar */
-            font-size: 1em;
+            box-sizing: border-box; 
         }
 
         strong {
@@ -183,7 +160,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             margin-bottom: 20px;
         }
 
-        .confirm-button { /* Menggunakan nama yang lebih unik dari 'button' */
+        .confirm-button { 
             background-color: var(--primary-color);
             color: white;
             width: 100%;
@@ -193,12 +170,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             font-weight: 500;
             border: none;
             cursor: pointer;
-            display: block; /* Agar menempati lebar penuh */
+            display: block; 
             text-align: center;
             transition: background-color 0.2s ease;
         }
         .confirm-button:hover {
-            background-color: #303e9f; /* Sedikit lebih gelap */
+            background-color: #303e9f; 
         }
 
         /* Styling untuk pesan sukses/error */
@@ -223,7 +200,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         @media (max-width: 600px) {
             .container-main {
                 box-shadow: none;
-                padding-top: 70px; /* Sedikit kurang padding atas */
+                padding-top: 70px; 
             }
             .form-section {
                 padding: 15px;

@@ -10,9 +10,6 @@ include 'koneksi.php';
 // Filter status berdasarkan tab aktif
 $filter = $_GET['filter'] ?? 'semua';
 
-// Filter status berdasarkan tab aktif
-$filter = $_GET['filter'] ?? 'semua';
-
 $query = "SELECT * FROM penjemputan";
 if ($filter == 'belum') {
     $query .= " WHERE statusJemput = 'Diproses'";

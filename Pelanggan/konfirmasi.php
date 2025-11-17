@@ -68,7 +68,7 @@ $lokasi_pickup = $kabupaten;
         /* Variabel CSS untuk Warna Utama */
         :root {
             --primary-color: #3D4EB0;
-            --primary-light: #e0e6fa; /* Untuk background pilihan aktif */
+            --primary-light: #e0e6fa; 
             --text-dark: #333;
             --text-medium: #555;
             --text-light: #888;
@@ -79,7 +79,6 @@ $lokasi_pickup = $kabupaten;
             --shadow-inner: rgba(0,0,0,0.02);
         }
 
-        /* CSS Internal */
         body {
             font-family: 'Roboto', sans-serif;
             background-color: var(--background-light);
@@ -87,7 +86,7 @@ $lokasi_pickup = $kabupaten;
             padding: 0;
             display: flex;
             justify-content: center;
-            align-items: center; /* Mengatur ke atas */
+            align-items: center; 
             min-height: 100vh;
             color: var(--text-dark);
         }
@@ -106,7 +105,7 @@ $lokasi_pickup = $kabupaten;
             height: 100vh;
             max-width: 100%; 
             margin: 20px;
-            overflow: hidden; /* Penting untuk border-radius */
+            overflow: hidden; 
         }
 
         .header {
@@ -132,7 +131,7 @@ $lokasi_pickup = $kabupaten;
             margin: 0;
             flex-grow: 1;
             text-align: center;
-            transform: translateX(-20px); /* Geser ke kiri sedikit agar di tengah */
+            transform: translateX(-20px);
         }
 
         .info-bar {
@@ -167,17 +166,15 @@ $lokasi_pickup = $kabupaten;
             color: var(--text-dark);
         }
 
-        /* Styling untuk pilihan pengiriman (radio button kustom) */
         .delivery-option-wrapper {
             margin-bottom: 15px;
         }
         .delivery-option-wrapper input[type="radio"] {
-            /* Sembunyikan radio button asli */
             display: none;
         }
 
         .delivery-option-label {
-            background-color: var(--background-card); /* Default background */
+            background-color: var(--background-card); 
             border: 1px solid var(--border-light);
             border-radius: 10px;
             padding: 15px;
@@ -186,36 +183,34 @@ $lokasi_pickup = $kabupaten;
             justify-content: space-between;
             cursor: pointer;
             transition: all 0.3s ease;
-            color: var(--text-light); /* Default text color */
+            color: var(--text-light); 
         }
 
         .delivery-option-label i {
             font-size: 20px;
-            color: var(--text-light); /* Default icon color */
+            color: var(--text-light); 
             margin-right: 10px;
         }
         
-        /* State aktif saat radio button terpilih */
         .delivery-option-wrapper input[type="radio"]:checked + .delivery-option-label {
-            background-color: var(--primary-light); /* Warna latar belakang pilihan pengiriman aktif */
-            border-color: var(--primary-color); /* Border pilihan aktif */
+            background-color: var(--primary-light); 
+            border-color: var(--primary-color); 
             color: var(--text-dark);
         }
         .delivery-option-wrapper input[type="radio"]:checked + .delivery-option-label i {
             color: var(--primary-color);
         }
 
-        /* Styling untuk radio button kustom */
         .custom-radio {
             width: 18px;
             height: 18px;
-            border: 2px solid var(--text-light); /* Warna border default */
+            border: 2px solid var(--text-light); 
             border-radius: 50%;
             display: flex;
             justify-content: center;
             align-items: center;
             transition: all 0.2s ease;
-            flex-shrink: 0; /* Mencegah custom radio mengecil */
+            flex-shrink: 0; 
         }
 
         .delivery-option-wrapper input[type="radio"]:checked + .delivery-option-label .custom-radio {
@@ -278,7 +273,7 @@ $lokasi_pickup = $kabupaten;
 
         .item-description {
             flex-grow: 1;
-            margin-right: 10px; /* Jarak antara deskripsi dan harga */
+            margin-right: 10px; 
         }
         .item-description small {
             color: var(--text-light);
@@ -289,11 +284,11 @@ $lokasi_pickup = $kabupaten;
             font-weight: 500;
             color: var(--text-dark);
             text-align: right;
-            white-space: nowrap; /* Mencegah angka harga pindah baris */
+            white-space: nowrap; 
         }
 
         .btn-confirm {
-            width: calc(100% - 40px); /* Lebar tombol menyesuaikan container */
+            width: calc(100% - 40px);
             padding: 15px 20px;
             background-color: var(--primary-color);
             color: #fff;
@@ -303,12 +298,12 @@ $lokasi_pickup = $kabupaten;
             font-weight: 700;
             cursor: pointer;
             transition: background-color 0.3s ease;
-            margin: 0 20px 20px 20px; /* Margin bawah dan samping */
-            box-sizing: border-box; /* Pastikan padding dan border termasuk dalam lebar */
+            margin: 0 20px 20px 20px; 
+            box-sizing: border-box; 
         }
 
         .btn-confirm:hover {
-            background-color: #304192; /* Warna lebih gelap saat hover */
+            background-color: #304192; 
         }
 
         /* Responsif */
@@ -326,7 +321,7 @@ $lokasi_pickup = $kabupaten;
                 padding-right: 15px;
             }
              .btn-confirm {
-                width: calc(100% - 30px); /* Adjusted width for smaller screens */
+                width: calc(100% - 30px); 
                 margin: 0 15px 15px 15px;
              }
         }

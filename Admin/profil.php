@@ -7,7 +7,6 @@ if (!isset($_SESSION['idAdmin'])) {
 
 include 'koneksi.php';
 
-// Ambil data user berdasarkan sesi login (misalnya ID = 1)
 $idAdmin = 'idAdmin';
 $sql = "SELECT namaAdmin, idAdmin, noHP FROM admin WHERE idAdmin = $idAdmin";
 $result = $connect->query($sql);

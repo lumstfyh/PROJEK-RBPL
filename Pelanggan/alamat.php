@@ -118,7 +118,7 @@ $jalan = $data['jalan'];
             font-weight: 500;
         }
 
-        .action-button { /* Menggunakan nama umum untuk tombol aksi */
+        .action-button { 
             display: block;
             background-color: var(--primary-color);
             color: #fff;
@@ -138,7 +138,6 @@ $jalan = $data['jalan'];
             background-color: #303e9f;
         }
 
-        /* Responsive adjustments */
         @media (max-width: 600px) {
             .container {
                 box-shadow: none;

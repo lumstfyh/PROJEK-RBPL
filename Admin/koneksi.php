@@ -1,12 +1,12 @@
 <?php
-	$hostname	= "localhost"; //bawaan
-	$username	= "root"; //bawaan
-	$password	= ""; //kosong
-	$database	= "laundry"; //nama database yang akan dikoneksikan
+	$hostname	= "localhost"; 
+	$username	= "root"; 
+	$password	= ""; 
+	$database	= "laundry"; 
 
-	$connect	= new mysqli($hostname, $username, $password, $database); //query koneksi
+	$connect	= new mysqli($hostname, $username, $password, $database); 
 
-	if($connect->connect_error) { //cek error
+	if($connect->connect_error) { 
 		die("Error : ".$connect->connect_error);
 	}
 ?>
